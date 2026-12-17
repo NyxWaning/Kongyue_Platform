@@ -128,8 +128,7 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
 .arrow{color:var(--t3);font-size:1.1rem;transition:all .4s var(--ease);flex-shrink:0}
 .card-item:hover .arrow{color:var(--accent);transform:translateX(4px)}
 
-#demoBanner{display:none;position:sticky;top:0;z-index:200;background:#c42b3a;color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:.6rem 1rem;letter-spacing:.5px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
-#demoBanner.show{display:block}
+#demoBanner{display:none;position:relative;z-index:200;background:#c42b3a;color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:.6rem 1rem;letter-spacing:.5px;box-shadow:none}
 .demo-notice{font-size:.72rem;font-weight:700;color:var(--neg);background:var(--neg-bg);border:1px solid var(--neg-bd);border-radius:12px;padding:.45rem .7rem;margin-bottom:.7rem;letter-spacing:.4px}
 .hidden{display:none!important}
 
@@ -173,7 +172,6 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
 </style>
 </head>
 <body>
-<div id="demoBanner"></div>
 <nav class="navbar">
   <div class="nav-inner">
     <div class="brand">空月 <span>·</span> 平台</div>

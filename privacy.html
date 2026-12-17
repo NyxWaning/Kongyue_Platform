@@ -145,8 +145,7 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
 }
 
 /* 演示模式横幅 */
-#demoBanner{display:none;position:sticky;top:0;z-index:200;background:#c42b3a;color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:.6rem 1rem;letter-spacing:.5px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
-#demoBanner.show{display:block}
+#demoBanner{display:none;position:relative;z-index:200;background:#c42b3a;color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:.6rem 1rem;letter-spacing:.5px;box-shadow:none}
 
 /* 高级设置 */
 .adv-zone{margin-top:1.8rem;padding-top:1.5rem;border-top:1px dashed var(--border);position:relative;z-index:1}
@@ -205,7 +204,7 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
       <div class="adv-row">
         <div class="adv-text">
           <div class="adv-name">演示模式</div>
-          <div class="adv-desc">开启后，USDT 显示为模拟币，投资项名称统一显示为「演示项目」。本模式仅在本地模拟，数据不上传。</div>
+          <div class="adv-desc">开启后，USDT 显示为模拟币，投资项名称显示为「演示项目」，行业标签也显示为「演示项目」。</div>
         </div>
         <button type="button" class="switch" id="demoSwitch" role="switch" aria-checked="false" aria-label="演示模式">
           <span class="switch-knob"></span>
@@ -221,7 +220,6 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
 </main>
 
 <div id="modalRoot"></div>
-<div id="demoBanner"></div>
 <div id="toast" class="toast">已保存</div>
 
 <script>
