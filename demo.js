@@ -3,9 +3,8 @@
 "use strict";
 var KEY='kongyue_demo_v1';
 var UNIT='USDT',SIM_UNIT='模拟币',DEMO_NAME='演示项目';
-var BANNER='本页面为纯前端本地模拟，数据不上传';
 var WARN='虚拟演示，切勿真实投资';
-
+var BANNER=WARN;
 function on(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
 function set(v){
   try{v?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(e){}
@@ -18,23 +17,23 @@ function broadcast(){
   try{if('BroadcastChannel' in window){var bc=new BroadcastChannel('kongyue_demo');bc.postMessage({on:on()});setTimeout(function(){bc.close()},50)}}catch(e){}
 }
 
-function pageBanner(){
+function banner(){
   var b=document.getElementById('demoBanner');
   if(!b){
     b=document.createElement('div');
     b.id='demoBanner';
     b.setAttribute('role','status');
     b.textContent=BANNER;
-    document.body.insertBefore(b,document.body.firstChild);
+    var nav=document.querySelector('nav.navbar');
+    if(nav)nav.parentNode.insertBefore(b,nav);
+    else{
+      var card=document.querySelector('.card');
+      if(card&&card.parentNode)card.parentNode.insertBefore(b,card);
+      else document.body.insertBefore(b,document.body.firstChild);
+    }
   }
+  if(on())b.style.display='block';else b.style.display='none';
   return b;
-}
-function paintBanner(){
-  var top=pageBanner();
-  var b=document.getElementById('demoBanner');
-  if(on())b.classList.add('show');
-  else b.classList.remove('show');
-  return top;
 }
 /* 注册/登录/提现等处的固定提示条 */
 function notice(el){
@@ -51,15 +50,14 @@ function watch(fn){
 }
 
 function init(){
-  document.body.classList.toggle('demo-on',on());
-  paintBanner();
-  watch(function(){
+  function paint(){
     document.body.classList.toggle('demo-on',on());
-    var b=document.getElementById('demoBanner');
-    if(b)b.classList.toggle('show',on());
+    banner();
     var n=document.getElementById('demoNotice');
     if(n)n.classList.toggle('hidden',!on());
-  });
+  }
+  if(document.body)paint();else document.addEventListener('DOMContentLoaded',paint);
+  watch(paint);
 }
 
 window.KongyueDemo={
