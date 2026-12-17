@@ -104,6 +104,8 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
 .rec-amount.pos{color:var(--pos)}
 .rec-amount.neg{color:var(--neg)}
 .empty{text-align:center;padding:3.5rem 1rem;color:var(--t3);font-size:.85rem;background:var(--card);border:1px dashed var(--border);border-radius:20px;animation:cardIn .6s var(--ease) both}
+#demoBanner{display:none;position:sticky;top:0;z-index:200;background:#c42b3a;color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:.6rem 1rem;letter-spacing:.5px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+#demoBanner.show{display:block}
 
 @media(min-width:760px){
   .container{padding:1.8rem 1.5rem 0}
@@ -129,6 +131,7 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
 </style>
 </head>
 <body>
+<div id="demoBanner"></div>
 <nav class="navbar">
   <div class="nav-inner">
     <div class="brand">空月 <span>·</span> 平台</div>
@@ -155,12 +158,14 @@ body::before{content:'';position:fixed;top:-30%;left:-20%;width:70%;height:70%;b
   <div id="list" class="list"><div class="empty">正在加载记录…</div></div>
 </main>
 
+<script src="demo.js"></script>
 <script>
 window.toggleTheme=function(){var c=document.documentElement.getAttribute('data-theme');var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('kongyue_theme',n)}catch(e){}};
 document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('page-loaded')});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".html"]');if(!a||a.target==='_blank')return;e.preventDefault();document.body.classList.add('page-leaving');setTimeout(function(){window.location.href=a.href},220)});
 (function(){
 "use strict";
+KongyueDemo.init();
 var UK='kongyue_users_v1',SK='kongyue_session_v1';
 function LU(){try{var r=localStorage.getItem(UK);return r?JSON.parse(r):{}}catch(e){return{}}}
 function GS(){try{return localStorage.getItem(SK)||null}catch(e){return null}}
@@ -183,13 +188,15 @@ function render(){
     var amt=Number(r.amount)||0;
     var el=document.createElement('div');el.className='rec';el.style.animationDelay=(Math.min(i,20)*0.02)+'s';
     var balanceStr=(r.balance!==undefined)?'余额 '+fmt(r.balance):'';
+    var titleStr=r.title;if(KongyueDemo.on()){if(/^(投资|撤资) · /.test(titleStr))titleStr=titleStr.replace(/^((?:投资|撤资) · ).+?( · (?:大幅)?(?:收益|亏损)累积)?$/,'$1'+KongyueDemo.projectName()+'$2');else if(/ · (?:大幅)?(?:收益|亏损)累积$/.test(titleStr))titleStr=KongyueDemo.projectName()+titleStr.replace(/^.+?( · (?:大幅)?(?:收益|亏损)累积)$/,'$1')}
     var profitStr=(r.profit!==undefined)?'累计盈亏 '+((r.profit>=0?'+':'')+fmt(r.profit)):'';
-    el.innerHTML='<div class="rec-main"><div class="rec-title">'+esc(r.title)+'</div><div class="rec-meta"><span>'+esc(r.date)+'</span><span class="bal">'+balanceStr+'</span>'+(profitStr?'<span>'+profitStr+'</span>':'')+'</div></div><div class="rec-amount '+(amt>=0?'pos':'neg')+'">'+(amt>=0?'+':'')+fmt(amt)+'</div>';
+    el.innerHTML='<div class="rec-main"><div class="rec-title">'+esc(titleStr)+'</div><div class="rec-meta"><span>'+esc(r.date)+'</span><span class="bal">'+balanceStr+'</span>'+(profitStr?'<span>'+profitStr+'</span>':'')+'</div></div><div class="rec-amount '+(amt>=0?'pos':'neg')+'">'+(amt>=0?'+':'')+fmt(amt)+'</div>';
     listEl.appendChild(el);
   });
 }
 document.getElementById('refreshBtn').addEventListener('click',render);
 render();
+KongyueDemo.watch(render);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 })();
 </script>

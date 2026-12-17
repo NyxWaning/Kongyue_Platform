@@ -138,6 +138,9 @@ input::placeholder{color:var(--t3);font-size:.85rem}
   animation:upIn .8s .18s var(--ease) both}
 .existing .u{color:var(--t);font-weight:600}
 
+.demo-notice{text-align:center;font-size:.78rem;font-weight:700;color:#c42b3a;background:rgba(217,43,58,.1);border:1px solid var(--neg-bd);border-radius:14px;padding:.55rem .9rem;margin-bottom:1rem;letter-spacing:.5px}
+#demoBanner{display:none;position:sticky;top:0;z-index:200;background:#c42b3a;color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:.6rem 1rem;letter-spacing:.5px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);width:100%}
+#demoBanner.show{display:block}
 .hidden{display:none!important}
 
 /* 弹窗 */
@@ -186,6 +189,7 @@ input::placeholder{color:var(--t3);font-size:.85rem}
 </style>
 </head>
 <body>
+<div id="demoBanner"></div>
 <div class="card">
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -193,6 +197,7 @@ input::placeholder{color:var(--t3);font-size:.85rem}
   </button>
   <h1>空月 <span>·</span> 平台</h1>
   <div class="sub">登录账号</div>
+  <div id="demoNotice" class="demo-notice hidden">虚拟演示，切勿真实投资</div>
   <div id="existing" class="existing hidden">已登录为 <span class="u" id="existingUser">—</span></div>
   <form id="loginForm" autocomplete="off" onsubmit="return false">
     <div class="field">
@@ -215,6 +220,7 @@ input::placeholder{color:var(--t3);font-size:.85rem}
   <div class="switch">还没有账号？<a href="register.html">立即注册 →</a></div>
 </div>
 
+<script src="demo.js"></script>
 <div id="captchaOverlay" class="ov hidden">
   <div class="modal">
     <h2>安全验证</h2>
@@ -248,6 +254,8 @@ document.addEventListener('click',function(e){
 });
 (function(){
 "use strict";
+KongyueDemo.init();
+KongyueDemo.notice(document.getElementById('demoNotice'));
 var UK='kongyue_users_v1',SK='kongyue_session_v1';
 function LU(){try{var r=localStorage.getItem(UK);return r?JSON.parse(r):{}}catch(e){return{}}}
 function GS(){try{return localStorage.getItem(SK)||null}catch(e){return null}}
