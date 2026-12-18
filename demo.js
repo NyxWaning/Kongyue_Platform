@@ -63,6 +63,6 @@ function init(){
 window.KongyueDemo={
   key:KEY,unit:unit,projectName:projectName,on:on,
   toggle:function(v){set(v);broadcast()},
-  notice:notice,init:init
+  notice:notice,watch:watch,init:init
 };
 })();
